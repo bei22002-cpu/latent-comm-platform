@@ -1,0 +1,50 @@
+[project]
+name = "latent-comm-platform"
+version = "0.1.0"
+description = "Multi-agent LLM communication platform using structured/latent protocols (CRP + embeddings) with SQLite memory."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "pydantic>=2.7",
+  "aiosqlite>=0.20",
+  "numpy>=1.26",
+  "typer>=0.12",
+  "rich>=13.7",
+]
+
+[project.scripts]
+lcp = "latent_comm_platform.product.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "httpx>=0.27",
+  "ruff>=0.5",
+]
+llm-ollama = [
+  "ollama>=0.4",
+]
+llm-llama-cpp = [
+  "llama-cpp-python>=0.2.90",
+]
+vector-faiss = [
+  "faiss-cpu>=1.8.0",
+]
+vector-hnsw = [
+  "hnswlib>=0.8.0",
+]
+embed-transformer = [
+  "sentence-transformers>=3.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
